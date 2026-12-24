@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com">
+<title>Kelola portofolio</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+body{margin:0 auto;max-width:620px;padding:20px;background:#0b0f0c;color:#d9e8d5;color-scheme:dark;font:400 20px/1.45 VT323,monospace}
+h1,h2{font-weight:400;margin:20px 0 10px}h2{border-bottom:1px dashed #223025}
+input,button{font:inherit;color:inherit;background:#111813;border:2px solid #223025;padding:6px 10px;box-sizing:border-box}
+input{width:100%;margin-bottom:8px}input:focus{border-color:#4ade80;outline:0}
+button{border-color:#4ade80;color:#4ade80;cursor:pointer}button:disabled{opacity:.4}
+ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+#status{color:#4ade80}
+</style>
+</head>
+<body>
+<h1>$ kelola-portofolio</h1>
+<p id="status">Masuk dengan token GitHub.</p>
+<form id="login">
+  <input id="owner" placeholder="username GitHub" required>
+  <input id="repo" placeholder="nama repo" required>
+  <input id="token" type="password" placeholder="fine-grained token" autocomplete="off" required>
+  <button>Masuk</button>
+</form>
+<main id="app" hidden>
+  <h2>Skill</h2><ul id="skills"></ul>
+  <form id="fs"><input id="sid" placeholder="Skill baru (Indonesia)" required><input id="sen" placeholder="Versi Inggris (opsional)"><button>Tambah skill</button></form>
+  <h2>Sertifikat</h2><ul id="certs"></ul>
+  <form id="fc"><input id="cid" placeholder="Judul sertifikat" required><input id="cen" placeholder="Judul Inggris (opsional)"><input id="cby" placeholder="Penerbit" required><input id="ctgl" type="date" required><input id="cfile" type="file" accept="image/*,application/pdf" required><button>Tambah sertifikat</button></form>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const val = id => $(id).value.trim();
+if (location.hostname.endsWith(".github.io")) {
+  $("owner").value = location.hostname.split(".")[0];
+  const p = location.pathname.split("/");
+  $("repo").value = p.length > 2 ? p[1] : location.hostname;
+}
+const api = async (path, method = "GET", body) => {
+  const r = await fetch(`https://api.github.com/repos/${val("owner")}/${val("repo")}/contents/${path}`, {
+    method, cache: "no-store", body: body && JSON.stringify(body),
+    headers: {Authorization: "Bearer " + val("token"), Accept: "application/vnd.github+json"}
+  });
+  if (!r.ok) throw Error({401: "Token salah atau kedaluwarsa.", 403: "Token butuh izin Contents: Read and write.", 404: "Repo tidak ditemukan atau token tidak punya akses."}[r.status] || "GitHub error " + r.status + ", coba lagi.");
+  return r.json();
+};
+const dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const enc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const load = async () => { const f = await api("data.json"); return [JSON.parse(dec(f.content)), f.sha]; };
+async function ubah(fn) {
+  const [d, sha] = await load();
+  fn(d);
+  await api("data.json", "PUT", {message: "Update portofolio", sha, content: enc(JSON.stringify(d, null, 2))});
+  tampil(d);
+}
+async function jalankan(job, pesan = "Tersimpan. Situs berubah dalam 1–2 menit.") {
+  const kunci = v => document.querySelectorAll("button").forEach(b => b.disabled = v);
+  kunci(true);
+  $("status").textContent = "Memproses…";
+  try { await job(); $("status").textContent = pesan; }
+  catch (e) { $("status").textContent = e.message; }
+  kunci(false);
+}
+function baris(teks, hapus) {
+  const li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("button");
+  s.textContent = teks;
+  b.textContent = "hapus";
+  b.onclick = () => confirm("Hapus " + teks + "?") && jalankan(hapus);
+  li.append(s, b);
+  return li;
+}
+function tampil(d) {
+  const beda = x => y => JSON.stringify(x) !== JSON.stringify(y);
+  $("skills").replaceChildren(...d.skills.map(x => baris(x.id, () => ubah(n => n.skills = n.skills.filter(beda(x))))));
+  $("certs").replaceChildren(...d.certificates.map(x => baris(x.judul.id, async () => {
+    await ubah(n => n.certificates = n.certificates.filter(beda(x)));
+    const f = await api(x.file);
+    await api(x.file, "DELETE", {message: "Hapus sertifikat", sha: f.sha});
+  })));
+}
+const teks2 = (a, b) => val(b) ? {id: val(a), en: val(b)} : {id: val(a)};
+async function siapkan(file) {
+  if (file.type === "application/pdf") {
+    if (file.size > 5e6) throw Error("PDF maksimal 5 MB.");
+    const url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); });
+    return ["pdf", url.split(",")[1]];
+  }
+  const img = await createImageBitmap(file), k = Math.min(1, 1400 / img.width), c = document.createElement("canvas");
+  c.width = img.width * k; c.height = img.height * k;
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(img, 0, 0, c.width, c.height);
+  return ["jpg", c.toDataURL("image/jpeg", .85).split(",")[1]];
+}
+$("login").onsubmit = e => {
+  e.preventDefault();
+  jalankan(async () => { tampil((await load())[0]); $("login").hidden = true; $("app").hidden = false; }, "Berhasil masuk.");
+};
+$("fs").onsubmit = e => {
+  e.preventDefault();
+  jalankan(async () => { const s = teks2("sid", "sen"); await ubah(d => d.skills.push(s)); $("fs").reset(); });
+};
+$("fc").onsubmit = e => {
+  e.preventDefault();
+  jalankan(async () => {
+    const [ext, content] = await siapkan($("cfile").files[0]);
+    const file = `sertifikat-${Date.now()}.${ext}`;
+    const item = {judul: teks2("cid", "cen"), penerbit: val("cby"), tanggal: val("ctgl"), file};
+    await api(file, "PUT", {message: "Tambah sertifikat", content});
+    await ubah(d => d.certificates.push(item));
+    $("fc").reset();
+  });
+};
+</script>
+</body>
+</html>

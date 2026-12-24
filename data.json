@@ -1,0 +1,93 @@
+{
+  "skills": [
+    {
+      "id": "Pengoperasian komputer dasar",
+      "en": "Basic computer operation",
+      "ja": "基本的なパソコン操作",
+      "ko": "기본 컴퓨터 조작",
+      "zh": "电脑基本操作"
+    },
+    {
+      "id": "Penggunaan internet",
+      "en": "Internet use",
+      "ja": "インターネットの利用",
+      "ko": "인터넷 사용",
+      "zh": "互联网使用"
+    },
+    {
+      "id": "Pengelolaan file dan folder",
+      "en": "File and folder management",
+      "ja": "ファイルとフォルダの管理",
+      "ko": "파일 및 폴더 관리",
+      "zh": "文件和文件夹管理"
+    },
+    {
+      "id": "Instalasi aplikasi dasar",
+      "en": "Basic app installation",
+      "ja": "基本的なアプリのインストール",
+      "ko": "기본 프로그램 설치",
+      "zh": "基本软件安装"
+    },
+    {
+      "id": "Troubleshooting komputer dasar",
+      "en": "Basic computer troubleshooting",
+      "ja": "基本的なトラブル対応",
+      "ko": "기본 컴퓨터 문제 해결",
+      "zh": "电脑基础故障排除"
+    },
+    {
+      "id": "Pengoperasian Blender",
+      "en": "Blender",
+      "ja": "Blenderの操作",
+      "ko": "Blender 사용",
+      "zh": "Blender 操作"
+    },
+    {
+      "id": "Desain grafis menggunakan Canva",
+      "en": "Graphic design with Canva",
+      "ja": "Canvaでのグラフィックデザイン",
+      "ko": "Canva 그래픽 디자인",
+      "zh": "使用 Canva 做平面设计"
+    },
+    {
+      "id": "Vibe coding dengan bantuan AI",
+      "en": "AI-assisted vibe coding",
+      "ja": "AIを使ったバイブコーディング",
+      "ko": "AI를 활용한 바이브 코딩",
+      "zh": "AI 辅助 Vibe Coding"
+    },
+    {
+      "id": "Kemampuan belajar dan beradaptasi",
+      "en": "Learning and adaptability",
+      "ja": "学習力と適応力",
+      "ko": "학습 및 적응 능력",
+      "zh": "学习与适应能力"
+    }
+  ],
+  "certificates": [
+    {
+      "judul": {
+        "id": "Perencanaan Strategis di Era AI",
+        "en": "Strategic Planning in the AI Era",
+        "ja": "AI時代の戦略的計画",
+        "ko": "AI 시대의 전략 기획",
+        "zh": "AI 时代的战略规划"
+      },
+      "penerbit": "HP LIFE, HP Foundation",
+      "tanggal": "2026-12-24",
+      "file": "sertifikat-hp-life.jpg"
+    },
+    {
+      "judul": {
+        "id": "Berpikir Kritis di Era Kecerdasan Buatan",
+        "en": "Critical Thinking in the AI Era",
+        "ja": "AI時代のクリティカルシンキング",
+        "ko": "AI 시대의 비판적 사고",
+        "zh": "AI 时代的批判性思维"
+      },
+      "penerbit": "HP LIFE, HP Foundation",
+      "tanggal": "2026-12-24",
+      "file": "sertifikat-berpikir-kritis.jpg"
+    }
+  ]
+}
