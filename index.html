@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portofolio Joko Rido Sustia Tama</title>
 <meta name="claude:search" content="Website portofolio pribadi atau CV online bergaya terminal dengan font pixel. Berisi avatar bulat yang bisa diganti ke versi pixel art, saklar mode gelap dan terang, data diri, keahlian, sertifikat, tombol email, dan pilihan bahasa. Minimalis untuk ponsel dan desktop.">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Pixelify+Sans&family=Mochiy+Pop+One&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f8f3;--fg:#17210f;--mut:#55664f;--acc:#12692c;--line:#cdd8c6;--panel:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f0c;--fg:#d9e8d5;--mut:#8a9c87;--acc:#4ade80;--line:#223025;--panel:#111813;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0b0f0c;--fg:#d9e8d5;--mut:#8a9c87;--acc:#4ade80;--line:#223025;--panel:#111813;color-scheme:dark}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 20px/1.45 VT323,DotGothic16,ui-monospace,monospace;transition:background .3s,color .3s}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--size,20px)/1.45 var(--font,VT323,DotGothic16,ui-monospace,monospace);transition:background .3s,color .3s}
 .w{max-width:960px;margin:auto;padding:0 20px}
 .bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
 b{color:var(--acc);font-weight:400}
@@ -56,23 +56,36 @@ dialog::backdrop{background:#000c}
 #player button+button{margin-left:0}
 #player>div button{padding:2px 8px}
 @media (max-width:440px){.bar{gap:6px;padding-left:12px;padding-right:12px;font-size:17px}#lang{min-width:0;max-width:125px}#mus{padding:0 8px}}
-#disc{width:128px;height:128px;image-rendering:pixelated;animation:putar 3s linear infinite paused;will-change:transform}
-#disc.putar{animation-play-state:running}
-@keyframes putar{to{transform:rotate(360deg)}}
+#disc{width:192px;height:192px;image-rendering:pixelated}
 #player button{font:inherit;color:inherit;background:none;border:2px solid var(--line);padding:2px 10px;cursor:pointer}
 #geser{width:100%;accent-color:var(--acc)}
 #daftar{display:grid;gap:4px;margin-top:8px}
 #player #daftar button{text-align:left}
 #player #daftar button[aria-current="true"]{border-color:var(--acc);color:var(--acc)}
 select{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--acc);padding:2px 4px;cursor:pointer}
-:lang(ko) body,:lang(zh) body{font-family:VT323,system-ui,sans-serif}
+:lang(ko) body,:lang(zh) body{font-family:var(--font,VT323),system-ui,sans-serif}
 @media (max-width:440px){#mode{display:none}}
 @media (min-width:800px){main{grid-template-columns:280px minmax(0,1fr);gap:56px;padding-top:56px}aside{text-align:left;position:sticky;top:32px;align-self:start}.av{margin:0;width:200px;height:200px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#player #tutup{position:absolute;top:6px;right:6px;padding:0 9px;border-color:var(--acc)}
+#latar{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated;opacity:.35}
+#tema{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:12px}
+#tema button{font:inherit;color:var(--fg);background:var(--panel);border:2px solid var(--line);padding:2px 10px;cursor:pointer}
+#tema button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+:root[data-skin="arcade"] section{background:var(--panel);border:2px solid var(--acc);padding:14px;box-shadow:6px 6px 0 var(--line)}
+:root[data-skin="arcade"] h2::before{content:"▶ "}
+:root[data-skin="sakura"] section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+:root[data-skin="sakura"] h2::before{content:"✿ "}
+:root[data-skin="sakura"] :is(.btn,.cert,#tema button,#player,#player button,#mus,select){border-radius:14px}
+:root[data-skin="gameboy"] section{background:var(--panel);border:6px double var(--acc);padding:12px}
+:root[data-skin="gameboy"] h2::before{content:"■ "}
+:root[data-skin="gameboy"] :is(.av,.av img,.av canvas){border-radius:0}
+@media (max-width:440px){:root[data-skin="gameboy"] .bar{font-size:13px}}
 </style>
 </head>
 <body>
 <div class="w bar"><span><b>dodo@lampung</b>:~$</span><select id="lang" aria-label="Bahasa"><option value="id">Indonesia</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select><button id="mus" type="button" aria-label="Buka atau tutup pemutar musik" aria-expanded="false" aria-controls="player">♪</button><button class="sw" id="sw" role="switch" aria-label="Mode gelap"><span id="mode"></span><i></i></button></div>
+<nav id="tema" class="w" aria-label="Tema"></nav>
 <main class="w">
 <aside>
   <button class="av" id="av" aria-label="Ganti avatar antara foto dan pixel"><img id="foto" src="foto.jpg" alt="Foto Joko Rido Sustia Tama"><canvas id="pix" width="64" height="64"></canvas></button>
@@ -91,14 +104,16 @@ select{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--
     <dt>status</dt><dd>Lulus, 2024/2025</dd>
   </dl></section>
   <section><h2>ls keahlian/</h2><ul id="skill"></ul></section>
+  <section><h2>ls hobi/</h2><ul id="hobi"></ul></section>
   <section><h2>ls sertifikat/</h2><div id="certs"></div></section>
 </div>
 </main>
 <div id="player" role="region" aria-label="Pemutar musik" hidden>
-  <canvas id="disc" width="32" height="32" aria-hidden="true"></canvas>
+  <button type="button" id="tutup" aria-label="Tutup pemutar">×</button>
+  <canvas id="disc" width="64" height="64" aria-hidden="true"></canvas>
   <div id="judul"></div>
   <input id="geser" type="range" min="0" max="100" value="0" aria-label="Posisi lagu">
-  <div><button type="button" id="prev" aria-label="Lagu sebelumnya">&lt;&lt;</button> <button type="button" id="play">putar</button> <button type="button" id="next" aria-label="Lagu berikutnya">&gt;&gt;</button> <button type="button" id="tutup" aria-label="Tutup pemutar">×</button></div>
+  <div><button type="button" id="prev" aria-label="Lagu sebelumnya">&lt;&lt;</button> <button type="button" id="play">putar</button> <button type="button" id="next" aria-label="Lagu berikutnya">&gt;&gt;</button></div>
   <div id="daftar"></div>
 </div>
 <dialog id="dlg"><img id="big" alt="Sertifikat Perencanaan Strategis di Era AI"><form method="dialog"><button class="btn">Tutup</button></form></dialog>
@@ -107,10 +122,10 @@ const $ = id => document.getElementById(id), root = document.documentElement;
 const q = s => [...document.querySelectorAll(s)], txt = s => q(s).map(e => e.textContent);
 const T = {
   id: {mode: ["gelap", "terang"], role: "Vibe coding dengan AI, desain grafis, dan Blender, dari Lampung Timur.", h: txt("h2"), k: txt("dt"), v: txt("dd").slice(2), about: txt("section p")[0], mail: "Kirim email", close: "Tutup",},
-  en: {mode: ["dark", "light"], role: "Vibe coding with AI, graphic design, and Blender, from East Lampung.", h: ["cat about.txt", "cat profile", "ls skills/", "ls certificates/"], k: ["name", "email", "address", "education", "level", "status"], v: ["Nampirejo, Batanghari District, East Lampung Regency, Lampung, Indonesia", "Paket C (equivalency education)", "Senior high school equivalent", "Graduated, 2024/2025"], about: "Hi, I’m Joko Rido Sustia Tama, usually called Dodo. I’m a Paket C graduate (high school equivalent) from East Lampung. I’m comfortable using computers, designing in Canva, working in Blender, and vibe coding with AI. I’m ready to keep learning and adapting.", mail: "Send email", close: "Close",},
-  ja: {mode: ["ダーク", "ライト"], role: "AIを使ったバイブコーディング、グラフィックデザイン、Blender。東ランプン出身。", h: ["cat 自己紹介.txt", "cat プロフィール", "ls スキル/", "ls 修了証/"], k: ["氏名", "メール", "住所", "学歴", "資格", "状況"], v: ["インドネシア ランプン州東ランプン県バタンハリ郡ナンピレジョ", "Paket C（同等性教育）", "高校卒業同等", "卒業（2024/2025年度）"], about: "はじめまして、Joko Rido Sustia Tamaです。Dodoと呼ばれています。東ランプン出身で、Paket C（高校卒業同等）を修了しました。パソコン操作、Canvaでのデザイン、Blender、AIを使ったバイブコーディングができます。これからも学び、適応していきます。", mail: "メールを送る", close: "閉じる",},
-  ko: {mode: ["다크", "라이트"], role: "AI 바이브 코딩, 그래픽 디자인, Blender. 동람풍 출신입니다.", h: ["cat 소개.txt", "cat 프로필", "ls 기술/", "ls 수료증/"], k: ["이름", "이메일", "주소", "학력", "자격", "상태"], v: ["인도네시아 람풍주 동람풍군 바탕하리 남피레조", "Paket C (학력 인정 교육)", "고등학교 졸업 동등", "졸업, 2024/2025"], about: "안녕하세요, Joko Rido Sustia Tama입니다. Dodo라고 불립니다. 동람풍 출신이며 Paket C(고졸 동등 학력)를 졸업했습니다. 컴퓨터 사용, Canva 디자인, Blender 작업, AI를 활용한 바이브 코딩을 할 수 있습니다. 계속 배우고 적응할 준비가 되어 있습니다.", mail: "이메일 보내기", close: "닫기",},
-  zh: {mode: ["深色", "浅色"], role: "AI 辅助的 Vibe Coding、平面设计与 Blender，来自东楠榜。", h: ["cat 简介.txt", "cat 个人信息", "ls 技能/", "ls 证书/"], k: ["姓名", "邮箱", "地址", "教育", "学历", "状态"], v: ["印度尼西亚楠榜省东楠榜县 Batanghari 区 Nampirejo", "Paket C（同等学历教育）", "相当于高中学历", "已毕业（2024/2025）"], about: "大家好，我是 Joko Rido Sustia Tama，大家叫我 Dodo。我来自东楠榜，完成了 Paket C（相当于高中学历）课程。我能熟练使用电脑、用 Canva 做设计、操作 Blender，并借助 AI 进行 Vibe Coding。我愿意不断学习和适应。", mail: "发送邮件", close: "关闭",}
+  en: {mode: ["dark", "light"], role: "Vibe coding with AI, graphic design, and Blender, from East Lampung.", h: ["cat about.txt", "cat profile", "ls skills/", "ls hobbies/", "ls certificates/"], k: ["name", "email", "address", "education", "level", "status"], v: ["Nampirejo, Batanghari District, East Lampung Regency, Lampung, Indonesia", "Paket C (equivalency education)", "Senior high school equivalent", "Graduated, 2024/2025"], about: "Hi, I’m Joko Rido Sustia Tama, usually called Dodo. I’m a Paket C graduate (high school equivalent) from East Lampung. I’m comfortable using computers, designing in Canva, working in Blender, and vibe coding with AI. I’m ready to keep learning and adapting.", mail: "Send email", close: "Close",},
+  ja: {mode: ["ダーク", "ライト"], role: "AIを使ったバイブコーディング、グラフィックデザイン、Blender。東ランプン出身。", h: ["cat 自己紹介.txt", "cat プロフィール", "ls スキル/", "ls 趣味/", "ls 修了証/"], k: ["氏名", "メール", "住所", "学歴", "資格", "状況"], v: ["インドネシア ランプン州東ランプン県バタンハリ郡ナンピレジョ", "Paket C（同等性教育）", "高校卒業同等", "卒業（2024/2025年度）"], about: "はじめまして、Joko Rido Sustia Tamaです。Dodoと呼ばれています。東ランプン出身で、Paket C（高校卒業同等）を修了しました。パソコン操作、Canvaでのデザイン、Blender、AIを使ったバイブコーディングができます。これからも学び、適応していきます。", mail: "メールを送る", close: "閉じる",},
+  ko: {mode: ["다크", "라이트"], role: "AI 바이브 코딩, 그래픽 디자인, Blender. 동람풍 출신입니다.", h: ["cat 소개.txt", "cat 프로필", "ls 기술/", "ls 취미/", "ls 수료증/"], k: ["이름", "이메일", "주소", "학력", "자격", "상태"], v: ["인도네시아 람풍주 동람풍군 바탕하리 남피레조", "Paket C (학력 인정 교육)", "고등학교 졸업 동등", "졸업, 2024/2025"], about: "안녕하세요, Joko Rido Sustia Tama입니다. Dodo라고 불립니다. 동람풍 출신이며 Paket C(고졸 동등 학력)를 졸업했습니다. 컴퓨터 사용, Canva 디자인, Blender 작업, AI를 활용한 바이브 코딩을 할 수 있습니다. 계속 배우고 적응할 준비가 되어 있습니다.", mail: "이메일 보내기", close: "닫기",},
+  zh: {mode: ["深色", "浅色"], role: "AI 辅助的 Vibe Coding、平面设计与 Blender，来自东楠榜。", h: ["cat 简介.txt", "cat 个人信息", "ls 技能/", "ls 爱好/", "ls 证书/"], k: ["姓名", "邮箱", "地址", "教育", "学历", "状态"], v: ["印度尼西亚楠榜省东楠榜县 Batanghari 区 Nampirejo", "Paket C（同等学历教育）", "相当于高中学历", "已毕业（2024/2025）"], about: "大家好，我是 Joko Rido Sustia Tama，大家叫我 Dodo。我来自东楠榜，完成了 Paket C（相当于高中学历）课程。我能熟练使用电脑、用 Canva 做设计、操作 Blender，并借助 AI 进行 Vibe Coding。我愿意不断学习和适应。", mail: "发送邮件", close: "关闭",}
 };
 let lang = "id";
 try { const b = localStorage.getItem("bahasa"); if (T[b]) lang = b; } catch (e) {}
@@ -141,7 +156,9 @@ $("av").onclick = () => $("av").classList.toggle("px");
 let data = {skills: [], certificates: []};
 const pilih = o => o[lang] || o.en || o.id;
 const el = (tag, props) => Object.assign(document.createElement(tag), props);
+const hobi = {"id": ["Main game mobile dan desktop", "Menonton anime", "Membaca novel, manga, dan manhwa", "Menggambar", "Membuat tools untuk pemakaian pribadi", "Membuat animasi MMD", "Mendengarkan lagu", "Tidur :)"], "en": ["Playing mobile and desktop games", "Watching anime", "Reading novels, manga, and manhwa", "Drawing", "Building tools for personal use", "Making MMD animations", "Listening to music", "Sleeping :)"], "ja": ["スマホ・PCゲーム", "アニメ鑑賞", "小説・漫画・韓国漫画を読むこと", "絵を描くこと", "自分用ツールの制作", "MMDアニメーション制作", "音楽鑑賞", "寝ること :)"], "ko": ["모바일 및 PC 게임", "애니메이션 감상", "소설·일본 만화·한국 만화 읽기", "그림 그리기", "개인용 도구 만들기", "MMD 애니메이션 제작", "음악 감상", "잠자기 :)"], "zh": ["玩手游和电脑游戏", "看动漫", "阅读小说、日漫和韩漫", "画画", "制作个人用小工具", "制作 MMD 动画", "听歌", "睡觉 :)"]};
 function render() {
+  $("hobi").replaceChildren(...hobi[lang].map(x => el("li", {textContent: x})));
   $("skill").replaceChildren(...data.skills.map(s => el("li", {textContent: pilih(s)})));
   $("certs").replaceChildren(...data.certificates.map(c => {
     const pdf = c.file.endsWith(".pdf"), info = el("span");
@@ -189,19 +206,6 @@ const au = new Audio();
 au.preload = "none";
 let no = 0;
 
-/* Piringan pixel 32x32 */
-const p = $("disc").getContext("2d");
-for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
-  const r = Math.hypot(x - 15.5, y - 15.5);
-  if (r > 16) continue;
-  let w = Math.floor(r) % 3 ? "#111" : "#2b2b2b";
-  if (r > 4 && Math.abs(x - y) < 3) w = "#555";
-  if (r <= 6) w = x < 16 ? "#4ade80" : "#12692c";
-  if (r <= 1.5) w = "#fff";
-  p.fillStyle = w;
-  p.fillRect(x, y, 1, 1);
-}
-
 function tandai() {
   const main = !au.paused;
   $("play").textContent = main ? "jeda" : "putar";
@@ -229,6 +233,94 @@ const buka = v => { $("player").hidden = !v; $("mus").setAttribute("aria-expande
 $("mus").onclick = () => buka($("player").hidden);
 $("tutup").onclick = () => buka(false);
 pilihLagu(0, false);
+
+/* Tema: warna [bg, teks, redup, aksen, garis, panel], piringan, dan animasi latar */
+const skin = {
+  terminal: {nama: "Terminal", f: "VT323,DotGothic16,monospace", s: "20px",
+    l: ["#f6f8f3","#17210f","#55664f","#12692c","#cdd8c6","#ffffff"], d: ["#0b0f0c","#d9e8d5","#8a9c87","#4ade80","#223025","#111813"],
+    v: ["#0d130f","#1c2a20","#3d6b4a"], a: ["#12692c","#4ade80"], m: (r, t) => t < 3.14, y: .25, x: 0, g: [[0,0,1,4]]},
+  arcade: {nama: "Arcade", f: "'Pixelify Sans',DotGothic16,monospace", s: "18px",
+    l: ["#f4efff","#1d1440","#5d537f","#b0147c","#d8ccf5","#ffffff"], d: ["#12092b","#f3eaff","#a99ccf","#ff5fc8","#37256a","#1c1040"],
+    v: ["#170b38","#2c1a66","#36d9ff"], a: ["#36d9ff","#ff5fc8"], m: (r, t) => Math.floor(t * 1.273) % 2, y: -.09, x: 0, g: [[1,0,1,3],[0,1,3,1]]},
+  sakura: {nama: "Sakura", f: "'Mochiy Pop One',DotGothic16,sans-serif", s: "15px",
+    l: ["#fff3f6","#47202e","#8a5a69","#b8305e","#f3cbd7","#ffffff"], d: ["#23131a","#ffe6ee","#c59aa8","#ff8fb0","#4a2a36","#2f1a23"],
+    v: ["#5a2438","#7a3350","#ffc2d4"], a: ["#ffe3ec","#ff6f9c"], m: (r, t) => r < 6 + 3 * Math.cos(5 * t), y: .07, x: 6, g: [[0,0,2,1],[1,1,2,1]]},
+  gameboy: {nama: "Game Boy", f: "Silkscreen,DotGothic16,monospace", s: "15px",
+    l: ["#cadc9f","#0f380f","#2f5a2f","#1f4d1f","#8bac0f","#d9e8ae"], d: ["#0f200f","#d6e8a0","#9bbc0f","#b6d53c","#306230","#16301a"],
+    v: ["#0f380f","#306230","#8bac0f"], a: ["#9bbc0f","#306230"], m: (r, t) => (t % 3.14 < 1.57) !== (r > 6), y: -.05, x: 3, g: [[0,0,3,1],[0,2,3,1],[0,0,1,3],[2,0,1,3]]}
+};
+let kulit = "terminal";
+try { const k = localStorage.getItem("skin"); if (skin[k]) kulit = k; } catch (e) {}
+const warnai = () => {
+  const S = skin[kulit];
+  root.dataset.skin = kulit;
+  ["bg","fg","mut","acc","line","panel"].forEach((n, i) => root.style.setProperty("--" + n, (isDark() ? S.d : S.l)[i]));
+  root.style.setProperty("--font", S.f);
+  root.style.setProperty("--size", S.s);
+  q("#tema button").forEach(b => b.setAttribute("aria-pressed", b.value === kulit));
+};
+$("tema").append(...Object.entries(skin).map(([k, S]) => el("button", {type: "button", value: k, textContent: S.nama, onclick: () => {
+  kulit = k;
+  try { localStorage.setItem("skin", k); } catch (e) {}
+  warnai();
+}})));
+new MutationObserver(warnai).observe(root, {attributes: true, attributeFilter: ["data-theme"]});
+mq.addEventListener("change", warnai);
+warnai();
+
+/* Piringan digambar ulang tiap frame agar putarannya halus dan tetap tajam */
+const d = $("disc").getContext("2d");
+const diam = matchMedia("(prefers-reduced-motion: reduce)");
+let sudut = 0, laju = 0, lengan = 0, lalu = 0;
+const kotak = (x, y, w, h, c) => { d.fillStyle = c; d.fillRect(Math.round(x), Math.round(y), w, h); };
+function piring(S) {
+  d.clearRect(0, 0, 64, 64);
+  for (let y = 5; y < 64; y++) for (let x = 0; x < 59; x++) {
+    const dx = x - 29, dy = y - 34, r = Math.hypot(dx, dy), arah = Math.atan2(dy, dx);
+    if (r > 29) continue;
+    const t = (arah - sudut + 12.566) % 6.283, alur = Math.floor(r);
+    let c = S.v[alur % 3 ? 0 : 1];
+    if (alur % 5 === 2 && Math.sin(t * 3 + r) > .7) c = S.v[2];
+    if (r > 12 && Math.abs(Math.sin(arah + .8)) < .2) c = S.v[alur % 3 ? 1 : 2]; /* kilau diam */
+    if (r > 28) c = S.a[1];
+    if (r < 11) c = S.a[S.m(r, t) ? 1 : 0];
+    if (r < 2) c = "#fff";
+    kotak(x, y, 1, 1, c);
+  }
+  const hx = 61 - 12 * lengan, hy = 42 - 16 * lengan;
+  for (let i = 0; i <= 1; i += .025) kotak(59 + (hx - 59) * i, 7 + (hy - 7) * i, 2, 2, "#c9c9d1");
+  kotak(56, 3, 8, 8, "#8d8d99");
+  kotak(58, 5, 4, 4, "#e8e8ee");
+  kotak(hx - 2, hy - 2, 6, 6, S.a[1]);
+}
+const bg = el("canvas", {id: "latar"});
+bg.setAttribute("aria-hidden", "true");
+document.body.prepend(bg);
+const g2 = bg.getContext("2d");
+const butir = Array.from({length: 36}, () => ({x: Math.random(), y: Math.random(), v: .4 + Math.random()}));
+function latar(S, dt) {
+  const w = innerWidth >> 2, h = innerHeight >> 2;
+  if (bg.width !== w || bg.height !== h) { bg.width = w; bg.height = h; }
+  g2.clearRect(0, 0, w, h);
+  if (diam.matches) return;
+  g2.fillStyle = S.a[1];
+  butir.forEach((p, i) => {
+    p.y = (p.y + S.y * p.v * dt * (au.paused ? 1 : 2.5) + 1) % 1;
+    const x = Math.round(p.x * w + Math.sin(p.y * 12 + i) * S.x), y = Math.round(p.y * h);
+    S.g.forEach(([a, b, c, e]) => g2.fillRect(x + a, y + b, c, e));
+  });
+}
+function bingkai(ms) {
+  const dt = Math.min((ms - lalu) / 1000, .05), S = skin[kulit];
+  lalu = ms;
+  laju += ((au.paused || diam.matches ? 0 : 2.6) - laju) * Math.min(dt * 3, 1);
+  sudut = (sudut + laju * dt) % 6.283;
+  lengan += ((au.paused ? 0 : 1) - lengan) * Math.min(dt * 6, 1);
+  if (!$("player").hidden) piring(S);
+  latar(S, dt);
+  requestAnimationFrame(bingkai);
+}
+requestAnimationFrame(bingkai);
 </script>
 </body>
 </html>
