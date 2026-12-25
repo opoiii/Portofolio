@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portofolio Joko Rido Sustia Tama</title>
 <meta name="claude:search" content="Website portofolio pribadi atau CV online bergaya terminal dengan font pixel. Berisi avatar bulat yang bisa diganti ke versi pixel art, saklar mode gelap dan terang, data diri, keahlian, sertifikat, tombol email, dan pilihan bahasa. Minimalis untuk ponsel dan desktop.">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Pixelify+Sans&family=Mochiy+Pop+One&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Maru+Gothic&family=Outfit&family=Playfair+Display:ital,wght@0,600;1,600&family=Lora&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f8f3;--fg:#17210f;--mut:#55664f;--acc:#12692c;--line:#cdd8c6;--panel:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f0c;--fg:#d9e8d5;--mut:#8a9c87;--acc:#4ade80;--line:#223025;--panel:#111813;color-scheme:dark}}
@@ -68,24 +68,46 @@ select{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--
 @media (min-width:800px){main{grid-template-columns:280px minmax(0,1fr);gap:56px;padding-top:56px}aside{text-align:left;position:sticky;top:32px;align-self:start}.av{margin:0;width:200px;height:200px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 #player #tutup{position:absolute;top:6px;right:6px;padding:0 9px;border-color:var(--acc)}
-#latar{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated;opacity:.35}
-#tema{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:12px}
-#tema button{font:inherit;color:var(--fg);background:var(--panel);border:2px solid var(--line);padding:2px 10px;cursor:pointer}
-#tema button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
-:root[data-skin="arcade"] section{background:var(--panel);border:2px solid var(--acc);padding:14px;box-shadow:6px 6px 0 var(--line)}
-:root[data-skin="arcade"] h2::before{content:"▶ "}
-:root[data-skin="sakura"] section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
-:root[data-skin="sakura"] h2::before{content:"✿ "}
-:root[data-skin="sakura"] :is(.btn,.cert,#tema button,#player,#player button,#mus,select){border-radius:14px}
-:root[data-skin="gameboy"] section{background:var(--panel);border:6px double var(--acc);padding:12px}
-:root[data-skin="gameboy"] h2::before{content:"■ "}
-:root[data-skin="gameboy"] :is(.av,.av img,.av canvas){border-radius:0}
-@media (max-width:440px){:root[data-skin="gameboy"] .bar{font-size:13px}}
+:root{--i-menu:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cline%20x1%3D%224%22%20x2%3D%2220%22%20y1%3D%2212%22%20y2%3D%2212%22%3E%3C%2Fline%3E%3Cline%20x1%3D%224%22%20x2%3D%2220%22%20y1%3D%226%22%20y2%3D%226%22%3E%3C%2Fline%3E%3Cline%20x1%3D%224%22%20x2%3D%2220%22%20y1%3D%2218%22%20y2%3D%2218%22%3E%3C%2Fline%3E%3C%2Fsvg%3E");--i-note:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cpath%20d%3D%22M9%2018V5l12-2v13%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2218%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2216%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E");--i-play:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cpolygon%20points%3D%226%203%2020%2012%206%2021%206%203%22%3E%3C%2Fpolygon%3E%3C%2Fsvg%3E");--i-pause:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%224%22%20height%3D%2216%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%224%22%20height%3D%2216%22%20rx%3D%221%22%3E%3C%2Frect%3E%3C%2Fsvg%3E");--i-prev:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cpolygon%20points%3D%2219%2020%209%2012%2019%204%2019%2020%22%3E%3C%2Fpolygon%3E%3Cline%20x1%3D%225%22%20x2%3D%225%22%20y1%3D%2219%22%20y2%3D%225%22%3E%3C%2Fline%3E%3C%2Fsvg%3E");--i-next:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cpolygon%20points%3D%225%204%2015%2012%205%2020%205%204%22%3E%3C%2Fpolygon%3E%3Cline%20x1%3D%2219%22%20x2%3D%2219%22%20y1%3D%225%22%20y2%3D%2219%22%3E%3C%2Fline%3E%3C%2Fsvg%3E");--i-x:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m6%206%2012%2012%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");--i-mail:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Crect%20width%3D%2220%22%20height%3D%2216%22%20x%3D%222%22%20y%3D%224%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22m22%207-8.97%205.7a1.94%201.94%200%200%201-2.06%200L2%207%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");--i-user:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cpath%20d%3D%22M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E");--i-id:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cpath%20d%3D%22M16%202v2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M7%2022v-2a2%202%200%200%201%202-2h6a2%202%200%200%201%202%202v2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M8%202v2%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2211%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%3E%3C%2Frect%3E%3C%2Fsvg%3E");--i-skill:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cpath%20d%3D%22M14.7%206.3a1%201%200%200%200%200%201.4l1.6%201.6a1%201%200%200%200%201.4%200l3.77-3.77a6%206%200%200%201-7.94%207.94l-6.91%206.91a2.12%202.12%200%200%201-3-3l6.91-6.91a6%206%200%200%201%207.94-7.94l-3.76%203.76z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");--i-game:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cline%20x1%3D%226%22%20x2%3D%2210%22%20y1%3D%2211%22%20y2%3D%2211%22%3E%3C%2Fline%3E%3Cline%20x1%3D%228%22%20x2%3D%228%22%20y1%3D%229%22%20y2%3D%2213%22%3E%3C%2Fline%3E%3Cline%20x1%3D%2215%22%20x2%3D%2215.01%22%20y1%3D%2212%22%20y2%3D%2212%22%3E%3C%2Fline%3E%3Cline%20x1%3D%2218%22%20x2%3D%2218.01%22%20y1%3D%2210%22%20y2%3D%2210%22%3E%3C%2Fline%3E%3Cpath%20d%3D%22M17.32%205H6.68a4%204%200%200%200-3.978%203.59c-.006.052-.01.101-.017.152C2.604%209.416%202%2014.456%202%2016a3%203%200%200%200%203%203c1%200%201.5-.5%202-1l1.414-1.414A2%202%200%200%201%209.828%2016h4.344a2%202%200%200%201%201.414.586L17%2018c.5.5%201%201%202%201a3%203%200%200%200%203-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4%204%200%200%200%2017.32%205z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");--i-award:url("data:image/svg+xml,%3Csvg%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%221em%22%20width%3D%221em%22%3E%3Cpath%20d%3D%22m15.477%2012.89%201.515%208.526a.5.5%200%200%201-.81.47l-3.58-2.687a1%201%200%200%200-1.197%200l-3.586%202.686a.5.5%200%200%201-.81-.469l1.514-8.526%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%226%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E")}
+@media (max-width:440px){.bar span,#lang{font-size:15px}}
+#latar{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.45}
+.bar{gap:6px}.bar span{margin-right:auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#menu{position:fixed;right:12px;top:calc(56px + env(safe-area-inset-top,0px));z-index:6;background:var(--panel);border:2px solid var(--acc);padding:8px;display:grid;gap:6px;min-width:180px}
+#menu[hidden]{display:none}
+#menu button{font:inherit;color:inherit;background:none;border:2px solid var(--line);padding:6px 10px;text-align:left;cursor:pointer}
+#menu button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+#mus,#buka,#player button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:34px;min-height:32px}
+#buka{font:inherit;color:var(--acc);background:none;border:2px solid var(--line);padding:0 8px;cursor:pointer}
+#player #daftar button{justify-content:flex-start}
+.ic::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+aside .btn{--ic:var(--i-mail);display:inline-flex;align-items:center;gap:8px}
+#play{--ic:var(--i-play);font-size:0!important}#play[data-i="pause"]{--ic:var(--i-pause)}
+section:nth-of-type(1) h2{--ic:var(--i-user)}section:nth-of-type(2) h2{--ic:var(--i-id)}section:nth-of-type(3) h2{--ic:var(--i-skill)}section:nth-of-type(4) h2{--ic:var(--i-game)}section:nth-of-type(5) h2{--ic:var(--i-award)}
+:root:not([data-skin="terminal"]) .cur{display:none}
+:root:not([data-skin="terminal"]) h2{display:flex;gap:10px;align-items:center}
+:root:not([data-skin="terminal"]) h2::before{content:"";width:22px;height:22px;flex:none;background:var(--acc);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+:root:not([data-skin="terminal"]) li::before{content:"• "}
+:root:not([data-skin="terminal"]) #disc{image-rendering:auto}
+:root[data-skin="sakura"] section{background:var(--panel);border-radius:24px;padding:18px;box-shadow:0 8px 24px #e0668433}
+:root[data-skin="sakura"] h2{border:0}
+:root[data-skin="sakura"] :is(.btn,#mus,#buka,#menu button,#player button,select){border-radius:999px}
+:root[data-skin="sakura"] :is(.cert,#menu,#player){border-radius:22px}
+:root[data-skin="aurora"] :is(section,#player,#menu){background:color-mix(in srgb,var(--panel) 68%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px}
+:root[data-skin="aurora"] section{padding:18px}
+:root[data-skin="aurora"] h2{border:0}
+:root[data-skin="aurora"] :is(.btn,.cert,#mus,#buka,#menu button,#player button,select){border-radius:12px}
+:root[data-skin="aurora"] h1{font-weight:700;background:linear-gradient(90deg,#0ea5e9,#8b5cf6,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-skin="aurora"] .av{border:4px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,conic-gradient(#38bdf8,#a78bfa,#f472b6,#38bdf8) border-box}
+:root[data-skin="majalah"] :is(h1,h2){font-family:'Playfair Display',serif;font-weight:600}
+:root[data-skin="majalah"] h1{font-size:50px}
+:root[data-skin="majalah"] h2{font-style:italic;border-bottom:1px solid var(--fg)}
+:root[data-skin="majalah"] :is(.av,.av img,.av canvas){border-radius:2px}
+:root[data-skin="majalah"] :is(.av,.btn,.cert,#mus,#buka,#menu,#menu button,#player,#player button,select){border-width:1px;border-radius:2px}
 </style>
 </head>
 <body>
-<div class="w bar"><span><b>dodo@lampung</b>:~$</span><select id="lang" aria-label="Bahasa"><option value="id">Indonesia</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select><button id="mus" type="button" aria-label="Buka atau tutup pemutar musik" aria-expanded="false" aria-controls="player">♪</button><button class="sw" id="sw" role="switch" aria-label="Mode gelap"><span id="mode"></span><i></i></button></div>
-<nav id="tema" class="w" aria-label="Tema"></nav>
+<div class="w bar"><span><b>dodo@lampung</b>:~$</span><select id="lang" aria-label="Bahasa"><option value="id">Indonesia</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select><button id="mus" type="button" aria-label="Buka atau tutup pemutar musik" aria-expanded="false" aria-controls="player" class="ic" style="--ic:var(--i-note)"></button><button class="sw" id="sw" role="switch" aria-label="Mode gelap"><span id="mode"></span><i></i></button><button type="button" id="buka" class="ic" style="--ic:var(--i-menu)" aria-label="Menu tema" aria-expanded="false" aria-controls="menu"></button></div>
+<div id="menu" role="group" aria-label="Tema" hidden></div>
 <main class="w">
 <aside>
   <button class="av" id="av" aria-label="Ganti avatar antara foto dan pixel"><img id="foto" src="foto.jpg" alt="Foto Joko Rido Sustia Tama"><canvas id="pix" width="64" height="64"></canvas></button>
@@ -109,11 +131,11 @@ select{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--
 </div>
 </main>
 <div id="player" role="region" aria-label="Pemutar musik" hidden>
-  <button type="button" id="tutup" aria-label="Tutup pemutar">×</button>
+  <button type="button" id="tutup" aria-label="Tutup pemutar" class="ic" style="--ic:var(--i-x)"></button>
   <canvas id="disc" width="64" height="64" aria-hidden="true"></canvas>
   <div id="judul"></div>
   <input id="geser" type="range" min="0" max="100" value="0" aria-label="Posisi lagu">
-  <div><button type="button" id="prev" aria-label="Lagu sebelumnya">&lt;&lt;</button> <button type="button" id="play">putar</button> <button type="button" id="next" aria-label="Lagu berikutnya">&gt;&gt;</button></div>
+  <div><button type="button" id="prev" aria-label="Lagu sebelumnya" class="ic" style="--ic:var(--i-prev)"></button> <button type="button" id="play" class="ic">putar</button> <button type="button" id="next" aria-label="Lagu berikutnya" class="ic" style="--ic:var(--i-next)"></button></div>
   <div id="daftar"></div>
 </div>
 <dialog id="dlg"><img id="big" alt="Sertifikat Perencanaan Strategis di Era AI"><form method="dialog"><button class="btn">Tutup</button></form></dialog>
@@ -209,6 +231,7 @@ let no = 0;
 function tandai() {
   const main = !au.paused;
   $("play").textContent = main ? "jeda" : "putar";
+  $("play").dataset.i = main ? "pause" : "play";
   $("disc").classList.toggle("putar", main);
   $("mus").classList.toggle("bunyi", main);
   q("#daftar button").forEach((b, i) => b.setAttribute("aria-current", i === no));
@@ -234,46 +257,60 @@ $("mus").onclick = () => buka($("player").hidden);
 $("tutup").onclick = () => buka(false);
 pilihLagu(0, false);
 
-/* Tema: warna [bg, teks, redup, aksen, garis, panel], piringan, dan animasi latar */
+/* Tema. "terminal" = tampilan asli dan jadi bawaan */
 const skin = {
   terminal: {nama: "Terminal", f: "VT323,DotGothic16,monospace", s: "20px",
     l: ["#f6f8f3","#17210f","#55664f","#12692c","#cdd8c6","#ffffff"], d: ["#0b0f0c","#d9e8d5","#8a9c87","#4ade80","#223025","#111813"],
-    v: ["#0d130f","#1c2a20","#3d6b4a"], a: ["#12692c","#4ade80"], m: (r, t) => t < 3.14, y: .25, x: 0, g: [[0,0,1,4]]},
-  arcade: {nama: "Arcade", f: "'Pixelify Sans',DotGothic16,monospace", s: "18px",
-    l: ["#f4efff","#1d1440","#5d537f","#b0147c","#d8ccf5","#ffffff"], d: ["#12092b","#f3eaff","#a99ccf","#ff5fc8","#37256a","#1c1040"],
-    v: ["#170b38","#2c1a66","#36d9ff"], a: ["#36d9ff","#ff5fc8"], m: (r, t) => Math.floor(t * 1.273) % 2, y: -.09, x: 0, g: [[1,0,1,3],[0,1,3,1]]},
-  sakura: {nama: "Sakura", f: "'Mochiy Pop One',DotGothic16,sans-serif", s: "15px",
-    l: ["#fff3f6","#47202e","#8a5a69","#b8305e","#f3cbd7","#ffffff"], d: ["#23131a","#ffe6ee","#c59aa8","#ff8fb0","#4a2a36","#2f1a23"],
-    v: ["#5a2438","#7a3350","#ffc2d4"], a: ["#ffe3ec","#ff6f9c"], m: (r, t) => r < 6 + 3 * Math.cos(5 * t), y: .07, x: 6, g: [[0,0,2,1],[1,1,2,1]]},
-  gameboy: {nama: "Game Boy", f: "Silkscreen,DotGothic16,monospace", s: "15px",
-    l: ["#cadc9f","#0f380f","#2f5a2f","#1f4d1f","#8bac0f","#d9e8ae"], d: ["#0f200f","#d6e8a0","#9bbc0f","#b6d53c","#306230","#16301a"],
-    v: ["#0f380f","#306230","#8bac0f"], a: ["#9bbc0f","#306230"], m: (r, t) => (t % 3.14 < 1.57) !== (r > 6), y: -.05, x: 3, g: [[0,0,3,1],[0,2,3,1],[0,0,1,3],[2,0,1,3]]}
+    v: ["#0d130f","#1c2a20","#3d6b4a"], a: ["#12692c","#4ade80"]},
+  sakura: {nama: "Sakura", f: "'Zen Maru Gothic',sans-serif", s: "16px",
+    l: ["#fff3f6","#47202e","#8a5a69","#c22f62","#f3cbd7","#ffffff"], d: ["#23131a","#ffe6ee","#c59aa8","#ff8fb0","#4a2a36","#2f1a23"],
+    v: "#6e2b45", a: ["#ffe3ec","#ff6f9c"],
+    motif: (c, S) => { c.fillStyle = S.a[1]; for (let i = 0; i < 5; i++) { c.rotate(1.2566); c.beginPath(); c.ellipse(0, -32, 16, 28, 0, 0, 7); c.fill(); } },
+    bg: (c, p, i, w, h, t) => { c.fillStyle = "#ff8fb0"; c.beginPath(); c.ellipse(p.x * w + Math.sin(t * p.v + i) * 30, ((p.y + t * .04 * p.v) % 1) * (h + 20) - 10, 7, 4, t * p.v + i, 0, 7); c.fill(); }},
+  aurora: {nama: "Aurora", f: "Outfit,system-ui,sans-serif", s: "17px",
+    l: ["#eef2ff","#16193a","#4d5180","#5b3fd6","#cfd4f5","#ffffff"], d: ["#0b1020","#e8ecff","#9aa3cf","#a78bfa","#2a3158","#151b33"],
+    cd: ["#7dd3fc","#c4b5fd","#f9a8d4","#fde68a","#86efac","#7dd3fc"], a: ["#1e1b4b","#a78bfa"],
+    motif: (c, S) => { c.strokeStyle = S.a[1]; c.lineWidth = 10; c.beginPath(); c.arc(0, 0, 38, 0, 4.5); c.stroke(); },
+    bg: (c, p, i, w, h, t) => { if (i > 3) return; const x = w * (.5 + .45 * Math.sin(t * .15 * p.v + i * 1.6)), y = h * (.5 + .45 * Math.cos(t * .12 * p.v + i * 2.1)), g = c.createRadialGradient(x, y, 0, x, y, 230); g.addColorStop(0, ["#38bdf8","#a78bfa","#f472b6","#34d399"][i]); g.addColorStop(1, "transparent"); c.fillStyle = g; c.fillRect(0, 0, w, h); }},
+  majalah: {nama: "Majalah", f: "Lora,Georgia,serif", s: "16px",
+    l: ["#f5f0e6","#1c1a17","#5f584f","#8c2f1b","#cfc6b5","#fbf8f1"], d: ["#171512","#efe9dd","#a59d8f","#e0a458","#3a352d","#1f1c18"],
+    v: "#141210", a: ["#d9b46a","#2a1d0c"],
+    motif: (c, S) => { c.fillStyle = S.a[1]; c.textAlign = "center"; c.font = "italic 28px 'Playfair Display',serif"; c.fillText("Side A", 0, -22); c.fillText("Dodo", 0, 42); },
+    bg: (c, p, i, w, h, t) => { if (i > 13) return; c.fillStyle = "#b08a4a"; c.font = "24px serif"; c.fillText(i % 2 ? "♪" : "♫", p.x * w, h - ((p.y + t * .025 * p.v) % 1) * (h + 30)); }}
 };
+const J = {id: ["Tentang","Data diri","Keahlian","Hobi","Sertifikat"], en: ["About","Profile","Skills","Hobbies","Certificates"], ja: ["自己紹介","プロフィール","スキル","趣味","修了証"], ko: ["소개","프로필","기술","취미","수료증"], zh: ["简介","个人信息","技能","爱好","证书"]};
 let kulit = "terminal";
 try { const k = localStorage.getItem("skin"); if (skin[k]) kulit = k; } catch (e) {}
+const cv = $("disc"), d = cv.getContext("2d");
 const warnai = () => {
-  const S = skin[kulit];
+  const S = skin[kulit], asli = kulit === "terminal";
   root.dataset.skin = kulit;
   ["bg","fg","mut","acc","line","panel"].forEach((n, i) => root.style.setProperty("--" + n, (isDark() ? S.d : S.l)[i]));
   root.style.setProperty("--font", S.f);
   root.style.setProperty("--size", S.s);
-  q("#tema button").forEach(b => b.setAttribute("aria-pressed", b.value === kulit));
+  q("h2").forEach((h, i) => h.textContent = (asli ? T[lang].h : J[lang])[i]);
+  q(".bar span")[0].innerHTML = asli ? "<b>dodo@lampung</b>:~$" : "<b>Dodo</b>";
+  cv.width = cv.height = asli ? 64 : 384;
+  q("#menu button").forEach(b => b.setAttribute("aria-pressed", b.value === kulit));
 };
-$("tema").append(...Object.entries(skin).map(([k, S]) => el("button", {type: "button", value: k, textContent: S.nama, onclick: () => {
+const menu = v => { $("menu").hidden = !v; $("buka").setAttribute("aria-expanded", v); };
+$("menu").append(...Object.entries(skin).map(([k, S]) => el("button", {type: "button", value: k, textContent: S.nama, onclick: () => {
   kulit = k;
   try { localStorage.setItem("skin", k); } catch (e) {}
   warnai();
+  menu(false);
 }})));
-new MutationObserver(warnai).observe(root, {attributes: true, attributeFilter: ["data-theme"]});
+$("buka").onclick = () => menu($("menu").hidden);
+document.addEventListener("click", e => { if (!$("menu").contains(e.target) && e.target !== $("buka")) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+new MutationObserver(warnai).observe(root, {attributes: true, attributeFilter: ["data-theme","lang"]});
 mq.addEventListener("change", warnai);
 warnai();
-
 /* Piringan digambar ulang tiap frame agar putarannya halus dan tetap tajam */
-const d = $("disc").getContext("2d");
 const diam = matchMedia("(prefers-reduced-motion: reduce)");
 let sudut = 0, laju = 0, lengan = 0, lalu = 0;
 const kotak = (x, y, w, h, c) => { d.fillStyle = c; d.fillRect(Math.round(x), Math.round(y), w, h); };
-function piring(S) {
+function pixel_(S) {
   d.clearRect(0, 0, 64, 64);
   for (let y = 5; y < 64; y++) for (let x = 0; x < 59; x++) {
     const dx = x - 29, dy = y - 34, r = Math.hypot(dx, dy), arah = Math.atan2(dy, dx);
@@ -293,22 +330,40 @@ function piring(S) {
   kotak(58, 5, 4, 4, "#e8e8ee");
   kotak(hx - 2, hy - 2, 6, 6, S.a[1]);
 }
+function halus(S) {
+  const c = d;
+  c.clearRect(0, 0, 384, 384);
+  const bulat = (x, y, r, w) => { c.fillStyle = w; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  c.save();
+  c.translate(174, 204);
+  c.rotate(sudut);
+  let warna = S.v || "#c4b5fd";
+  if (S.cd && c.createConicGradient) { warna = c.createConicGradient(0, 0, 0); S.cd.forEach((w, i) => warna.addColorStop(i / 5, w)); }
+  bulat(0, 0, 172, warna);
+  c.strokeStyle = "rgba(255,255,255,.18)";
+  c.lineWidth = 2;
+  for (let r = 80; r < 166; r += 9) { c.beginPath(); c.arc(0, 0, r, 0, 5.4); c.stroke(); }
+  bulat(0, 0, 66, S.a[0]);
+  S.motif(c, S);
+  bulat(0, 0, 8, "#fff");
+  c.restore();
+  const hx = 366 - 72 * lengan, hy = 252 - 96 * lengan;
+  c.strokeStyle = "#b9b9c4"; c.lineWidth = 10; c.lineCap = "round";
+  c.beginPath(); c.moveTo(354, 42); c.lineTo(hx, hy); c.stroke();
+  bulat(354, 42, 24, "#8d8d99"); bulat(354, 42, 10, "#eee"); bulat(hx, hy, 17, S.a[1]);
+}
 const bg = el("canvas", {id: "latar"});
 bg.setAttribute("aria-hidden", "true");
 document.body.prepend(bg);
 const g2 = bg.getContext("2d");
-const butir = Array.from({length: 36}, () => ({x: Math.random(), y: Math.random(), v: .4 + Math.random()}));
+const butir = Array.from({length: 30}, () => ({x: Math.random(), y: Math.random(), v: .4 + Math.random()}));
+let jam = 0;
 function latar(S, dt) {
-  const w = innerWidth >> 2, h = innerHeight >> 2;
-  if (bg.width !== w || bg.height !== h) { bg.width = w; bg.height = h; }
-  g2.clearRect(0, 0, w, h);
-  if (diam.matches) return;
-  g2.fillStyle = S.a[1];
-  butir.forEach((p, i) => {
-    p.y = (p.y + S.y * p.v * dt * (au.paused ? 1 : 2.5) + 1) % 1;
-    const x = Math.round(p.x * w + Math.sin(p.y * 12 + i) * S.x), y = Math.round(p.y * h);
-    S.g.forEach(([a, b, c, e]) => g2.fillRect(x + a, y + b, c, e));
-  });
+  if (bg.width !== innerWidth || bg.height !== innerHeight) { bg.width = innerWidth; bg.height = innerHeight; }
+  g2.clearRect(0, 0, bg.width, bg.height);
+  if (!S.bg || diam.matches) return;
+  jam += dt * (au.paused ? 1 : 2.5);
+  butir.forEach((p, i) => S.bg(g2, p, i, bg.width, bg.height, jam));
 }
 function bingkai(ms) {
   const dt = Math.min((ms - lalu) / 1000, .05), S = skin[kulit];
@@ -316,7 +371,7 @@ function bingkai(ms) {
   laju += ((au.paused || diam.matches ? 0 : 2.6) - laju) * Math.min(dt * 3, 1);
   sudut = (sudut + laju * dt) % 6.283;
   lengan += ((au.paused ? 0 : 1) - lengan) * Math.min(dt * 6, 1);
-  if (!$("player").hidden) piring(S);
+  if (!$("player").hidden) (S.motif ? halus : pixel_)(S);
   latar(S, dt);
   requestAnimationFrame(bingkai);
 }
