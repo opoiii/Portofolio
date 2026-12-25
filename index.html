@@ -186,7 +186,8 @@ function render() {
     const pdf = c.file.endsWith(".pdf"), info = el("span");
     info.append(pilih(c.judul), el("small", {textContent: c.penerbit + ", " + new Date(c.tanggal).toLocaleDateString(lang, {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"})}));
     const b = el("button", {className: "cert", onclick: () => { if (pdf) return open(c.file); $("big").src = c.file; $("dlg").showModal(); }});
-    b.append(pdf ? el("b", {textContent: "PDF"}) : el("img", {src: c.file, alt: ""}), info);
+    const thumbnail = c.thumbnail || (pdf ? "" : c.file);
+    b.append(thumbnail ? el("img", {src: thumbnail, alt: ""}) : el("b", {textContent: "PDF"}), info);
     return b;
   }));
 }
