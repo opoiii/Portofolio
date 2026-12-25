@@ -320,7 +320,7 @@ function pixel_(S) {
     if (alur % 5 === 2 && Math.sin(t * 3 + r) > .7) c = S.v[2];
     if (r > 12 && Math.abs(Math.sin(arah + .8)) < .2) c = S.v[alur % 3 ? 1 : 2]; /* kilau diam */
     if (r > 28) c = S.a[1];
-    if (r < 11) c = S.a[S.m(r, t) ? 1 : 0];
+    if (r < 11) c = S.a[S.m?.(r, t) ? 1 : 0];
     if (r < 2) c = "#fff";
     kotak(x, y, 1, 1, c);
   }
