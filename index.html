@@ -49,6 +49,21 @@ dialog img{width:100%;max-height:70vh;object-fit:contain;margin-bottom:8px}
 dialog::backdrop{background:#000c}
 #certs{display:grid;gap:10px}.cert b{width:120px;flex:none;text-align:center}
 :focus-visible{outline:2px dashed var(--acc);outline-offset:3px}
+#mus{font:inherit;color:var(--acc);background:none;border:2px solid var(--line);padding:0 10px;cursor:pointer}
+#mus.bunyi{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+#player{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(280px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;background:var(--panel);border:2px solid var(--acc);padding:12px;text-align:center;z-index:5}
+#player[hidden]{display:none}
+#player button+button{margin-left:0}
+#player>div button{padding:2px 8px}
+@media (max-width:440px){.bar{gap:6px;padding-left:12px;padding-right:12px;font-size:17px}#lang{min-width:0;max-width:125px}#mus{padding:0 8px}}
+#disc{width:128px;height:128px;image-rendering:pixelated;animation:putar 3s linear infinite paused;will-change:transform}
+#disc.putar{animation-play-state:running}
+@keyframes putar{to{transform:rotate(360deg)}}
+#player button{font:inherit;color:inherit;background:none;border:2px solid var(--line);padding:2px 10px;cursor:pointer}
+#geser{width:100%;accent-color:var(--acc)}
+#daftar{display:grid;gap:4px;margin-top:8px}
+#player #daftar button{text-align:left}
+#player #daftar button[aria-current="true"]{border-color:var(--acc);color:var(--acc)}
 select{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--acc);padding:2px 4px;cursor:pointer}
 :lang(ko) body,:lang(zh) body{font-family:VT323,system-ui,sans-serif}
 @media (max-width:440px){#mode{display:none}}
@@ -57,7 +72,7 @@ select{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--
 </style>
 </head>
 <body>
-<div class="w bar"><span><b>dodo@lampung</b>:~$</span><select id="lang" aria-label="Bahasa"><option value="id">Indonesia</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select><button class="sw" id="sw" role="switch" aria-label="Mode gelap"><span id="mode"></span><i></i></button></div>
+<div class="w bar"><span><b>dodo@lampung</b>:~$</span><select id="lang" aria-label="Bahasa"><option value="id">Indonesia</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select><button id="mus" type="button" aria-label="Buka atau tutup pemutar musik" aria-expanded="false" aria-controls="player">♪</button><button class="sw" id="sw" role="switch" aria-label="Mode gelap"><span id="mode"></span><i></i></button></div>
 <main class="w">
 <aside>
   <button class="av" id="av" aria-label="Ganti avatar antara foto dan pixel"><img id="foto" src="foto.jpg" alt="Foto Joko Rido Sustia Tama"><canvas id="pix" width="64" height="64"></canvas></button>
@@ -79,6 +94,13 @@ select{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--
   <section><h2>ls sertifikat/</h2><div id="certs"></div></section>
 </div>
 </main>
+<div id="player" role="region" aria-label="Pemutar musik" hidden>
+  <canvas id="disc" width="32" height="32" aria-hidden="true"></canvas>
+  <div id="judul"></div>
+  <input id="geser" type="range" min="0" max="100" value="0" aria-label="Posisi lagu">
+  <div><button type="button" id="prev" aria-label="Lagu sebelumnya">&lt;&lt;</button> <button type="button" id="play">putar</button> <button type="button" id="next" aria-label="Lagu berikutnya">&gt;&gt;</button> <button type="button" id="tutup" aria-label="Tutup pemutar">×</button></div>
+  <div id="daftar"></div>
+</div>
 <dialog id="dlg"><img id="big" alt="Sertifikat Perencanaan Strategis di Era AI"><form method="dialog"><button class="btn">Tutup</button></form></dialog>
 <script>
 const $ = id => document.getElementById(id), root = document.documentElement;
@@ -156,6 +178,57 @@ $("lang").onchange = e => {
 };
 terapkan();
 
+/* Pemutar musik */
+const lagu = [
+  ["Color Your Night", "Color_Your_Night.mp3"],
+  ["Full Moon Full Life", "Full_Moon_Full_Life.mp3"],
+  ["Heartbeat, Heartbreak", "Heartbeat__Heartbreak.mp3"],
+  ["It’s Going Down Now", "It_s_Going_Down_Now.mp3"]
+];
+const au = new Audio();
+au.preload = "none";
+let no = 0;
+
+/* Piringan pixel 32x32 */
+const p = $("disc").getContext("2d");
+for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+  const r = Math.hypot(x - 15.5, y - 15.5);
+  if (r > 16) continue;
+  let w = Math.floor(r) % 3 ? "#111" : "#2b2b2b";
+  if (r > 4 && Math.abs(x - y) < 3) w = "#555";
+  if (r <= 6) w = x < 16 ? "#4ade80" : "#12692c";
+  if (r <= 1.5) w = "#fff";
+  p.fillStyle = w;
+  p.fillRect(x, y, 1, 1);
+}
+
+function tandai() {
+  const main = !au.paused;
+  $("play").textContent = main ? "jeda" : "putar";
+  $("disc").classList.toggle("putar", main);
+  $("mus").classList.toggle("bunyi", main);
+  q("#daftar button").forEach((b, i) => b.setAttribute("aria-current", i === no));
+}
+function pilihLagu(i, mainkan) {
+  no = (i + lagu.length) % lagu.length;
+  au.src = lagu[no][1];
+  $("judul").textContent = lagu[no][0];
+  $("geser").value = 0;
+  if (mainkan) au.play().catch(() => $("judul").textContent = "Lagu gagal dimuat");
+  tandai();
+}
+$("daftar").append(...lagu.map((l, i) => el("button", {type: "button", textContent: l[0], onclick: () => pilihLagu(i, true)})));
+$("play").onclick = () => au.paused ? au.play().catch(() => $("judul").textContent = "Lagu gagal dimuat") : au.pause();
+$("prev").onclick = () => pilihLagu(no - 1, true);
+$("next").onclick = () => pilihLagu(no + 1, true);
+au.onplay = au.onpause = tandai;
+au.onended = () => pilihLagu(no + 1, true);
+au.ontimeupdate = () => { if (au.duration) $("geser").value = au.currentTime / au.duration * 100; };
+$("geser").oninput = () => { if (au.duration) au.currentTime = $("geser").value / 100 * au.duration; };
+const buka = v => { $("player").hidden = !v; $("mus").setAttribute("aria-expanded", v); };
+$("mus").onclick = () => buka($("player").hidden);
+$("tutup").onclick = () => buka(false);
+pilihLagu(0, false);
 </script>
 </body>
 </html>
