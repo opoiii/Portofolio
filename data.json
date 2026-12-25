@@ -96,6 +96,18 @@
       "penerbit": "HP LIFE, HP Foundation",
       "tanggal": "2026-12-24",
       "file": "sertifikat-berpikir-kritis.jpg"
+    },
+    {
+      "judul": {
+        "id": "Taurus UCX & USB-C – Level 1",
+        "en": "Taurus UCX & USB-C – Level 1",
+        "ja": "Taurus UCX & USB-C レベル1",
+        "ko": "Taurus UCX & USB-C 레벨 1",
+        "zh": "Taurus UCX & USB-C 一级"
+      },
+      "penerbit": "LWR Academy",
+      "tanggal": "2026-12-25",
+      "file": "sertifikat-taurus-ucx-level-1.pdf"
     }
   ]
 }
