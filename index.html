@@ -183,11 +183,10 @@ function render() {
   $("hobi").replaceChildren(...hobi[lang].map(x => el("li", {textContent: x})));
   $("skill").replaceChildren(...data.skills.map(s => el("li", {textContent: pilih(s)})));
   $("certs").replaceChildren(...data.certificates.map(c => {
-    const pdf = c.file.endsWith(".pdf"), info = el("span");
+    const pdf = c.file.endsWith(".pdf"), preview = c.thumbnail || (pdf ? "" : c.file), info = el("span");
     info.append(pilih(c.judul), el("small", {textContent: c.penerbit + ", " + new Date(c.tanggal).toLocaleDateString(lang, {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"})}));
-    const b = el("button", {className: "cert", onclick: () => { if (pdf) return open(c.file); $("big").src = c.file; $("dlg").showModal(); }});
-    const thumbnail = c.thumbnail || (pdf ? "" : c.file);
-    b.append(thumbnail ? el("img", {src: thumbnail, alt: ""}) : el("b", {textContent: "PDF"}), info);
+    const b = el("button", {className: "cert", onclick: () => { if (pdf && !preview) return open(c.file); $("big").src = preview; $("dlg").showModal(); }});
+    b.append(preview ? el("img", {src: preview, alt: ""}) : el("b", {textContent: "PDF"}), info);
     return b;
   }));
 }
